@@ -3,7 +3,11 @@ import json
 import os
 from typing import Generator, List, Dict, Optional, Union
 from pathlib import Path
-from .config import API_BASE_URL, DEFAULT_MODEL
+try:
+    from .config import API_BASE_URL, DEFAULT_MODEL
+except ImportError:
+    # Support running the repository directly, for example via `python chat.py`.
+    from config import API_BASE_URL, DEFAULT_MODEL
 
 class QwenClient:
     def __init__(self, api_token: Optional[str] = None, base_url: str = API_BASE_URL):
