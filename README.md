@@ -8,17 +8,24 @@
 *   `chat.py` — Интерактивный чат в терминале (с анимацией и красивым выводом).
 *   `qwen_client.py` — Основной класс клиента (`QwenClient`).
 *   `config.py` — Конфигурация (URL, таймауты).
-*   `credentials.json` — Файл с токенами (не добавлять в Git!).
+*   `credentials.example.json` — безопасный шаблон файла с токеном.
+*   `credentials.json` — локальный файл с токеном, исключённый через `.gitignore`.
 
 ## 🚀 Быстрый старт
 
 ### 1. Установка зависимостей
 ```bash
-pip install -r qwen/requirements.txt
+python -m pip install -r requirements.txt
 ```
 
 ### 2. Настройка
-Убедитесь, что файл `qwen/credentials.json` существует и содержит ваш токен:
+Создайте локальный файл с токеном из шаблона:
+
+```bash
+cp credentials.example.json credentials.json
+```
+
+Затем добавьте токен в `credentials.json`:
 ```json
 {
   "sessions": [
@@ -34,7 +41,7 @@ pip install -r qwen/requirements.txt
 ### 3. Запуск чата
 Поболтать с ИИ прямо из терминала:
 ```bash
-python qwen/chat.py
+python chat.py
 ```
 
 ## 💻 Использование в коде
@@ -42,7 +49,7 @@ python qwen/chat.py
 Модуль полностью готов к импорту в любую часть проекта (например, для массовой рассылки).
 
 ```python
-from qwen.qwen_client import QwenClient
+from qwen_client import QwenClient
 
 # Клиент сам найдет credentials.json и настроит заголовки
 client = QwenClient()
