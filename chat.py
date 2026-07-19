@@ -4,10 +4,7 @@ import threading
 import time
 import itertools
 
-# Добавляем родительскую директорию в путь
-sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-
-from qwen.qwen_client import QwenClient
+from qwen_client import QwenClient
 
 # ANSI цвета
 CYAN = "\033[96m"
